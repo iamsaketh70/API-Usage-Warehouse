@@ -1,0 +1,86 @@
+project:
+  name: "ai_inference_billing_dw"
+  version: "1.0.0"
+
+data_paths:
+  raw: "data/raw"
+  bronze: "data/bronze"
+  silver: "data/silver"
+  gold: "data/gold"
+
+generator:
+  num_users: 2000
+  num_api_keys: 3000
+  num_request_logs: 200000
+  num_subscription_changes: 600
+  date_range_start: "2024-01-01"
+  date_range_end: "2024-12-31"
+  seed: 42
+
+models:
+  - name: "llama-3.1-70b-instruct"
+    provider: "meta"
+    input_cost_per_1k: 0.0009
+    output_cost_per_1k: 0.0009
+    max_context: 131072
+  - name: "llama-3.1-8b-instruct"
+    provider: "meta"
+    input_cost_per_1k: 0.0002
+    output_cost_per_1k: 0.0002
+    max_context: 131072
+  - name: "mistral-7b-instruct-v0.3"
+    provider: "mistral"
+    input_cost_per_1k: 0.0002
+    output_cost_per_1k: 0.0002
+    max_context: 32768
+  - name: "mixtral-8x7b-instruct-v0.1"
+    provider: "mistral"
+    input_cost_per_1k: 0.0006
+    output_cost_per_1k: 0.0006
+    max_context: 32768
+  - name: "qwen-2.5-72b-instruct"
+    provider: "alibaba"
+    input_cost_per_1k: 0.0009
+    output_cost_per_1k: 0.0009
+    max_context: 131072
+  - name: "deepseek-v3"
+    provider: "deepseek"
+    input_cost_per_1k: 0.0008
+    output_cost_per_1k: 0.0008
+    max_context: 65536
+  - name: "gemma-2-27b-it"
+    provider: "google"
+    input_cost_per_1k: 0.0008
+    output_cost_per_1k: 0.0008
+    max_context: 8192
+  - name: "dbrx-instruct"
+    provider: "databricks"
+    input_cost_per_1k: 0.0012
+    output_cost_per_1k: 0.0012
+    max_context: 32768
+
+subscription_tiers:
+  - tier: "free"
+    monthly_limit_usd: 0.00
+    rate_limit_rpm: 10
+    weight: 0.30
+  - tier: "developer"
+    monthly_limit_usd: 25.00
+    rate_limit_rpm: 60
+    weight: 0.35
+  - tier: "team"
+    monthly_limit_usd: 250.00
+    rate_limit_rpm: 300
+    weight: 0.20
+  - tier: "enterprise"
+    monthly_limit_usd: 5000.00
+    rate_limit_rpm: 1000
+    weight: 0.15
+
+duckdb:
+  db_path: "data/warehouse.duckdb"
+
+spark:
+  app_name: "AI_Inference_Billing_DW"
+  warehouse_dir: "spark-warehouse"
+  log_level: "WARN"

@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw ingested tables from the Bronze layer"
+    schema: main
+    tables:
+      - name: bronze_users
+        description: "Raw user signups"
+        columns:
+          - name: user_id
+            tests: [unique, not_null]
+          - name: email
+            tests: [not_null]
+          - name: subscription_tier
+            tests:
+              - accepted_values:
+                  values: ['free', 'developer', 'team', 'enterprise']
+
+      - name: bronze_api_keys
+        description: "API keys issued to users"
+        columns:
+          - name: api_key_id
+            tests: [unique, not_null]
+          - name: user_id
+            tests: [not_null]
+
+      - name: bronze_models
+        description: "AI model catalog with pricing"
+        columns:
+          - name: model_name
+            tests: [unique, not_null]
+
+      - name: bronze_subscription_changes
+        description: "User tier change history"
+        columns:
+          - name: change_id
+            tests: [unique, not_null]
+          - name: user_id
+            tests: [not_null]
+
+      - name: bronze_request_logs
+        description: "Raw API request logs (may contain duplicates)"
+        columns:
+          - name: request_id
+            tests: [not_null]
+          - name: status_code
+            tests:
+              - accepted_values:
+                  values: [200, 400, 422, 429, 500]

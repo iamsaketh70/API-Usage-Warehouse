@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: gold_daily_billing
+    description: "Per-user, per-model daily cost summary for billing dashboards"
+    tags: [gold, finance]
+    columns:
+      - name: billing_date
+        tests: [not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: total_cost_usd
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: total_requests
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"
+
+  - name: gold_monthly_invoice
+    description: "Monthly billing statement per user including overage charges"
+    tags: [gold, finance, invoice]
+    columns:
+      - name: invoice_month
+        tests: [not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: overage_usd
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+  - name: gold_model_usage_report
+    description: "Daily revenue and performance metrics per AI model"
+    tags: [gold, product]
+    columns:
+      - name: report_date
+        tests: [not_null]
+      - name: model_name
+        tests: [not_null]
+      - name: error_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "BETWEEN 0 AND 1"
+
+  - name: gold_platform_kpis
+    description: "Daily platform-wide KPIs with 7-day rolling averages"
+    tags: [gold, executive, kpis]
+    columns:
+      - name: kpi_date
+        tests: [unique, not_null]
+      - name: daily_active_users
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: silver_request_events
+    description: >
+      Deduplicated and cost-enriched API request events.
+      Each row is one unique API call with its USD cost calculated.
+    columns:
+      - name: request_id
+        description: "Unique identifier for each API request"
+        tests: [unique, not_null]
+      - name: total_cost_usd
+        description: "Total billing cost for this request in USD"
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: is_successful
+        tests: [not_null]
+      - name: request_date
+        tests: [not_null]
+
+  - name: silver_user_subscription_scd2
+    description: >
+      Slowly Changing Dimension Type 2 table tracking each user's
+      subscription tier history. Each row represents one tier period.
+    columns:
+      - name: surrogate_key
+        description: "Synthetic primary key for this SCD2 row"
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: is_current
+        tests: [not_null]
+      - name: subscription_tier
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['free', 'developer', 'team', 'enterprise']

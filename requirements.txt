@@ -1,0 +1,19 @@
+# ── Core Execution Engine ────────────────────────────────────────────
+pyspark==4.0.0
+delta-spark==4.0.0
+
+# ── Data Generation ──────────────────────────────────────────────────
+faker>=25.0.0
+
+# ── Configuration ────────────────────────────────────────────────────
+pyyaml>=6.0
+
+# ── dbt (transforms Silver + Gold with SQL models) ───────────────────
+dbt-duckdb>=1.8.0
+dbt-core>=1.8.0
+
+# ── Apache Airflow (pipeline orchestration / DAGs) ───────────────────
+apache-airflow>=2.9.0
+
+# ── Testing ──────────────────────────────────────────────────────────
+pytest>=8.0.0

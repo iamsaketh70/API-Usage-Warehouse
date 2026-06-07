@@ -1,0 +1,23 @@
+name: 'ai_billing_dw'
+version: '1.0.0'
+config-version: 2
+
+profile: 'ai_billing_dw'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths:  ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  ai_billing_dw:
+    silver:
+      +materialized: table
+      +schema: silver
+      +tags: ["silver", "medallion"]
+    gold:
+      +materialized: table
+      +schema: gold
+      +tags: ["gold", "medallion"]

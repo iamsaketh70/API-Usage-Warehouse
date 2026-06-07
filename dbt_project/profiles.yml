@@ -1,0 +1,7 @@
+ai_billing_dw:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse.duckdb"   # points to the existing warehouse file
+      threads: 4
